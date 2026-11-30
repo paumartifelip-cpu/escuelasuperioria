@@ -51,6 +51,16 @@ window.ESIA_COURSES = [
           { id: 'F3W5Twru-OQ', title: 'Google AI Studio: las IA de Google en un lugar' },
           { id: 'UGXuPonOrTQ', title: 'Nuevo Google Gemini Notebook: todo lo nuevo' }
         ]
+      },
+      {
+        id: 's4', title: 'Los nuevos modelos de Gemini',
+        videos: [
+          { id: 'HBkZ8hIilE4', title: 'Google Gemini 3.8 Flash: cómo usarlo' },
+          { id: '-9qRg_GogGc', title: 'Cómo prepararte para Google Gemini 4' },
+          { id: 'x7e6LXuOHVw', title: 'Google Gemini 4 Argon: 5 novedades antes imposibles' },
+          { id: 'LFy4VtfReyw', title: 'Google Gemini 4 Argon: 7 cosas que antes no podías hacer' },
+          { id: 'WICY9pkRBRs', title: 'Qué son Hydrogen, Argon y Carbon, los nuevos Gemini de Google' }
+        ]
       }
     ]
   },
@@ -75,6 +85,7 @@ window.ESIA_COURSES = [
         id: 'i3', title: 'Google Pics y Canva',
         videos: [
           { id: 'xC7ZL1qYMic', title: 'Google Pics: 5 cosas que hace y ni Canva puede' },
+          { id: 'VUme8be6JHE', title: 'Google Pics: cambia el texto de cualquier foto (paso a paso)' },
           { id: 'fH6AXOtvR-M', title: 'Cómo conectar Canva con las tareas de Gemini mediante MCP (antes Spark)', note: 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.' }
         ]
       }
@@ -88,7 +99,9 @@ window.ESIA_COURSES = [
         id: 'v1', title: 'Vídeo con las herramientas de Google',
         videos: [
           { id: 'QO3MIleJ0Yo', title: 'Aprende a usar Flow con Veo 3' },
-          { id: 'XTGB8muRWFM', title: 'Google Vids, editor de vídeo: crea vídeos para tu negocio' }
+          { id: 'XTGB8muRWFM', title: 'Google Vids, editor de vídeo: crea vídeos para tu negocio' },
+          { id: 'HGl7NlQLouA', title: 'Gemini Omni 1.2 Flash: cómo usarlo (paso a paso)' },
+          { id: 'Pq3IIZ0jALo', title: 'Nuevo Google Flow con Gemini Omni 1.2 Flash: 10 cosas que antes no podías hacer' }
         ]
       },
       {
@@ -108,6 +121,26 @@ window.ESIA_COURSES = [
         videos: [
           { id: 'BpexGkDrzn4', title: 'Cómo hacer vídeos con IA de 30 segundos paso a paso (Kling 4.0)' }
         ]
+      },
+      {
+        id: 'v5', title: 'Más vídeo por menos dinero',
+        videos: [
+          { id: 'P_GrFBp-aUg', title: 'Vídeos con IA: 3 cosas que antes no podías hacer tan barato (MAGI-2)' },
+          { id: 'MoImOgRJpfg', title: 'ChatGPT Astra 6.2 + Higgsfield: 5 cosas antes imposibles' }
+        ]
+      },
+      {
+        id: 'v6', title: 'Vídeos virales y mini-series',
+        videos: [
+          { id: 'xmFHTB8CHYI', title: 'Cómo hacer vídeos de frutas virales con IA (paso a paso desde cero)' },
+          { id: 'rYiLvo4y9w8', title: 'Cómo hacer tu mini-serie con IA en 4 pasos (sin cámara)' }
+        ]
+      },
+      {
+        id: 'v7', title: 'Música con IA',
+        videos: [
+          { id: 'rVuMkYU5S_w', title: 'Google Lyria 3.5: crea canciones profesionales con IA' }
+        ]
       }
     ]
   },
@@ -119,7 +152,10 @@ window.ESIA_COURSES = [
         id: 'm1', title: 'Vídeo de producto y anuncios',
         videos: [
           { id: '3Vegf524ibs', title: 'Cómo hacer el vídeo de tu producto con IA (sin grabar)' },
-          { id: 'u-UAU8P-w10', title: 'Cómo crear anuncios con IA para tu negocio (paso a paso)' }
+          { id: 'u-UAU8P-w10', title: 'Cómo crear anuncios con IA para tu negocio (paso a paso)' },
+          { id: 'zXBoNCagkFo', title: 'Cómo hacer anuncios realistas y baratos con IA para principiantes' },
+          { id: '_klriNz3hBA', title: 'Cómo hacer anuncios con IA desde 1 foto (Claude Fable 5.2 + Higgsfield)' },
+          { id: 'B-05eMvwFEc', title: 'Cómo crear anuncios profesionales con tu cara y tu voz (Seedance 2.5 4K)' }
         ]
       },
       {
@@ -153,6 +189,7 @@ window.ESIA_COURSES = [
         videos: [
           { id: '8DjbIaaicTs', title: 'Cómo dar instrucciones a las tareas de Gemini (antes Spark)', note: 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.' },
           { id: '2TCVcFndXA4', title: 'Qué son las Habilidades de Google Gemini (Skills)' },
+          { id: 'pzHNGBckiI4', title: 'Google Gemini Habilidades (Skills): 50 nuevas que no conoces' },
           { id: 'Yzm6nXlBt78', title: 'Cómo crear skills en las tareas de Gemini (antes Spark)', note: 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.' }
         ]
       },
@@ -173,7 +210,8 @@ window.ESIA_COURSES = [
         videos: [
           { id: 'AE9CyEzB6gM', title: 'Diez tareas de Gemini para crear contenido (antes Spark)', note: 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.' },
           { id: 'eY2IUEmDNo8', title: 'Cómo crear 30 publicaciones para redes con IA' },
-          { id: '-0VxlkmW0-Q', title: '¿No sabes qué contenido crear? Empieza por aquí' }
+          { id: '-0VxlkmW0-Q', title: '¿No sabes qué contenido crear? Empieza por aquí' },
+          { id: 'Tr1PoC6EoGk', title: 'Cómo crear reels, shorts y TikToks profesionales con IA (sin grabarte)' }
         ]
       },
       {
@@ -181,7 +219,8 @@ window.ESIA_COURSES = [
         videos: [
           { id: 'xUtWRFn8J2A', title: 'Gemini en Google Forms: crea formularios en segundos' },
           { id: 'L84s3QzqAJQ', title: 'Diez tareas de Gemini para ayudarte a ganar dinero (antes Spark)', note: 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.' },
-          { id: 'ogNwbm6NFRk', title: 'Convierte una lista aburrida en una máquina que trabaja por ti (Excel + IA)' }
+          { id: 'ogNwbm6NFRk', title: 'Convierte una lista aburrida en una máquina que trabaja por ti (Excel + IA)' },
+          { id: '6loMcPsLLWs', title: 'Cómo ganar dinero con Higgsfield: 40 ideas que casi nadie está usando' }
         ]
       },
       {
