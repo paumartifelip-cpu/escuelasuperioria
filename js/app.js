@@ -2,6 +2,7 @@
   'use strict';
 
   var COURSES = window.ESIA_COURSES;
+  var AREAS = window.ESIA_AREAS;
   var WATCHED_KEY = 'esia_watched_v1';
   var LAST_KEY = 'esia_last_v1';
 
@@ -185,11 +186,13 @@
     var all = stats(videos);
 
     sidebarEl.textContent = '';
-    var items = [navItem('', 'Mis cursos', '#/', route.name === 'home' && !route.course && !route.q)];
-    items.push(el('p', { class: 'side-title', text: 'Cursos' }));
-    COURSES.forEach(function (c) {
-      var st = stats(c.videos);
-      items.push(navItem(String(c.n), c.title, '#/curso/' + c.id, activeCourse === c.id, c.level + ' · ' + st.done + ' de ' + st.total + ' lecciones'));
+    var items = [navItem('', 'Programa formativo', '#/', route.name === 'home' && !route.course && !route.q)];
+    AREAS.forEach(function (a) {
+      items.push(el('p', { class: 'side-title', text: 'Área ' + a.n + ' · ' + a.title }));
+      a.courses.forEach(function (c) {
+        var st = stats(c.videos);
+        items.push(navItem(c.code, c.title, '#/curso/' + c.id, activeCourse === c.id, c.level + ' · ' + st.done + '/' + st.total + ' lecciones'));
+      });
     });
     items.push(el('p', { class: 'side-title', text: 'Tu progreso' }));
     items.push(el('div', { class: 'progress' }, [
@@ -219,9 +222,19 @@
     if (route.q) { renderSearch(route); return; }
 
     var last = getLast();
+    var all = stats(videos);
+    var moduleCount = COURSES.reduce(function (s, c) { return s + c.modules.length; }, 0);
     var blocks = [
-      el('h1', { class: 'view-title', text: 'Mis cursos' }),
-      el('p', { class: 'lead-line', text: 'Sigue los cursos en orden, del 1 al ' + COURSES.length + ': van de menos a más dificultad.' })
+      el('header', { class: 'page-head' }, [
+        el('p', { class: 'eyebrow', text: 'Escuela Superior de Inteligencia Artificial' }),
+        el('h1', { class: 'view-title', text: 'Programa formativo' }),
+        el('p', { class: 'lead-line', text: 'El programa se organiza en ' + AREAS.length + ' áreas. Recomendamos seguir los cursos en el orden indicado: avanzan de menor a mayor complejidad.' })
+      ]),
+      el('dl', { class: 'kpis' }, [
+        [AREAS.length, 'Áreas'], [COURSES.length, 'Cursos'], [moduleCount, 'Módulos'], [videos.length, 'Lecciones'], [all.pct + '%', 'Tu progreso']
+      ].map(function (k) {
+        return el('div', { class: 'kpi' }, [el('dt', { text: k[1] }), el('dd', { text: String(k[0]) })]);
+      }))
     ];
 
     if (last && !watched[last.id]) {
@@ -230,14 +243,26 @@
         el('span', { class: 'lesson-text' }, [
           el('span', { class: 'eyebrow', text: 'Continúa donde lo dejaste' }),
           el('span', { class: 'lesson-title', text: last.title }),
-          el('span', { class: 'lesson-sub', text: last.courseTitle + ' · Módulo ' + last.moduleN })
+          el('span', { class: 'lesson-sub', text: coursesById[last.courseId].code + ' · ' + last.courseTitle + ' · Módulo ' + last.moduleN })
         ]),
         el('span', { class: 'btn btn-primary', text: 'Continuar →' })
       ]));
     }
 
-    blocks.push(el('div', { class: 'courses' }, COURSES.map(courseCard)));
-    setView(blocks, 'Mis cursos');
+    AREAS.forEach(function (a) {
+      blocks.push(el('section', { class: 'area' }, [
+        el('header', { class: 'area-head' }, [
+          el('span', { class: 'area-num', 'aria-hidden': 'true', text: String(a.n).padStart(2, '0') }),
+          el('div', {}, [
+            el('p', { class: 'eyebrow', text: 'Área ' + a.n + ' · ' + plural(a.courses.length, 'curso', 'cursos') }),
+            el('h2', { class: 'area-title', text: a.title }),
+            el('p', { class: 'area-desc', text: a.desc })
+          ])
+        ]),
+        el('div', { class: 'courses' }, a.courses.map(courseCard))
+      ]));
+    });
+    setView(blocks, 'Programa formativo');
     refreshProgress();
   }
 
@@ -246,7 +271,7 @@
     var next = nextLesson(c);
     var label = st.done === 0 ? 'Empezar curso' : (next ? 'Continuar' : 'Repasar');
     return el('article', { class: 'course-card' }, [
-      el('p', { class: 'eyebrow', text: 'Curso ' + c.n + ' · ' + c.level }),
+      el('p', { class: 'course-code' }, [el('span', { text: c.code }), el('span', { class: 'level', text: c.level })]),
       el('h2', { class: 'course-title', text: c.title }),
       el('p', { class: 'course-desc', text: c.desc }),
       el('p', { class: 'course-meta', text: plural(c.modules.length, 'módulo', 'módulos') + ' · ' + plural(c.videos.length, 'lección', 'lecciones') }),
@@ -265,10 +290,11 @@
     var next = nextLesson(c);
 
     var blocks = [
-      el('a', { class: 'crumb', href: '#/', text: '← Mis cursos' }),
+      el('a', { class: 'crumb', href: '#/', text: '← Programa formativo' }),
       el('header', { class: 'course-head' }, [
         el('div', {}, [
-          el('p', { class: 'eyebrow', text: 'Curso ' + c.n + ' · ' + c.level }),
+          el('p', { class: 'eyebrow', text: 'Área ' + c.area.n + ' · ' + c.area.title }),
+          el('p', { class: 'course-code' }, [el('span', { text: c.code }), el('span', { class: 'level', text: c.level })]),
           el('h1', { class: 'view-title', text: c.title }),
           el('p', { class: 'course-desc', text: c.desc }),
           el('p', { class: 'course-meta', text: plural(c.modules.length, 'módulo', 'módulos') + ' · ' + plural(c.videos.length, 'lección', 'lecciones') }),
@@ -277,6 +303,13 @@
         el('a', { class: 'btn btn-primary', href: watchLink((next || c.videos[0]).id), text: st.done === 0 ? 'Empezar curso' : (next ? 'Continuar →' : 'Repasar') })
       ])
     ];
+
+    if (c.goals && c.goals.length) {
+      blocks.push(el('section', { class: 'goals' }, [
+        el('h2', { class: 'eyebrow', text: 'Objetivos del curso' }),
+        el('ul', {}, c.goals.map(function (g) { return el('li', { text: g }); }))
+      ]));
+    }
 
     c.modules.forEach(function (m) {
       blocks.push(el('section', { class: 'module' }, [
@@ -305,10 +338,9 @@
     var heading = 'Resultados para “' + route.q + '”';
     var body = list.length
       ? el('ol', { class: 'lessons lessons-flat' }, list.map(function (v) {
-          return lessonRow(v, { sub: v.courseTitle + ' · Módulo ' + v.moduleN });
+          return lessonRow(v, { sub: coursesById[v.courseId].code + ' · ' + v.courseTitle + ' · Módulo ' + v.moduleN });
         }))
       : el('div', { class: 'empty' }, [
-          el('p', { class: 'empty-icon', text: '🔎' }),
           el('p', { text: 'No hay lecciones que coincidan con tu búsqueda.' })
         ]);
     setView([el('h1', { class: 'view-title', text: heading }), body], heading, route.live);
@@ -341,7 +373,7 @@
 
     var main = el('section', { class: 'watch-main' }, [
       el('div', { class: 'player' }, [iframe]),
-      el('p', { class: 'eyebrow', text: 'Curso ' + c.n + ' · ' + c.title + ' · Módulo ' + v.moduleN + ': ' + v.moduleTitle }),
+      el('p', { class: 'eyebrow', text: c.code + ' · ' + c.title + ' · Módulo ' + v.moduleN + ': ' + v.moduleTitle }),
       el('h1', { class: 'watch-title', text: v.title }),
       v.note ? el('p', { class: 'watch-note', text: v.note }) : null,
       el('p', { class: 'lesson-sub', text: 'Lección ' + v.n + ' de ' + c.videos.length }),
@@ -381,7 +413,6 @@
   function renderNotFound() {
     setView([
       el('div', { class: 'empty' }, [
-        el('p', { class: 'empty-icon', text: '🤔' }),
         el('p', { text: 'No encontramos esa página.' }),
         el('a', { class: 'btn btn-primary', href: '#/', text: 'Volver al inicio' })
       ])

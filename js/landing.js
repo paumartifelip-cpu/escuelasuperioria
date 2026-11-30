@@ -27,7 +27,7 @@
     c.modules.forEach(function (m) { lessons += m.videos.length; });
   });
 
-  [[COURSES.length, 'cursos'], [modules, 'módulos'], [lessons, 'lecciones en vídeo']].forEach(function (s) {
+  [[(window.ESIA_AREAS || []).length, 'áreas'], [COURSES.length, 'cursos'], [modules, 'módulos'], [lessons, 'lecciones en vídeo']].forEach(function (s) {
     statsEl.appendChild(el('div', {}, [
       el('dt', { text: s[1] }),
       el('dd', { text: String(s[0]) })
@@ -37,9 +37,9 @@
   COURSES.forEach(function (c, i) {
     var count = c.modules.reduce(function (sum, m) { return sum + m.videos.length; }, 0);
     listEl.appendChild(el('li', { class: 'program-item' }, [
-      el('span', { class: 'program-num', 'aria-hidden': 'true', text: String(i + 1) }),
+      el('span', { class: 'program-num', 'aria-hidden': 'true', text: c.code || String(i + 1) }),
       el('div', { class: 'program-body' }, [
-        el('p', { class: 'eyebrow', text: 'Curso ' + (i + 1) + ' · ' + c.level }),
+        el('p', { class: 'eyebrow', text: (c.area ? 'Área ' + c.area.n + ' · ' + c.area.title + ' · ' : '') + c.level }),
         el('h3', { class: 'program-title', text: c.title }),
         el('p', { class: 'program-desc', text: c.desc }),
         el('ul', { class: 'program-modules' }, c.modules.map(function (m) {
