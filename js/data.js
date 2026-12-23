@@ -8,6 +8,7 @@
 (function () {
   'use strict';
 
+  var NEW = '2026-12-23'; // fecha en que se añadieron: se marcan como «Nuevo» durante 30 días
   var SPARK_NOTE = 'Antes esta herramienta se llamaba Gemini Spark. Ahora son «Tareas» y se usan desde la misma caja de texto de Google Gemini.';
 
   var AREAS = [
@@ -43,9 +44,9 @@
           ]
         },
         {
-          id: 'asistentes', code: 'F102', level: 'Principiante', title: 'Asistentes, investigación y ecosistema Google',
-          desc: 'Crea asistentes a medida, investiga con fuentes propias y domina las herramientas de IA de Google.',
-          goals: ['Configurar asistentes personalizados (Gems)', 'Investigar y estudiar con NotebookLM', 'Elegir la herramienta de Google adecuada para cada tarea'],
+          id: 'asistentes', code: 'F102', level: 'Principiante', title: 'Asistentes, investigación y herramientas de IA',
+          desc: 'Crea asistentes a medida, investiga con fuentes propias y domina las herramientas de IA de Google, Claude y ChatGPT.',
+          goals: ['Configurar asistentes personalizados (Gems)', 'Investigar y estudiar con NotebookLM', 'Elegir la herramienta adecuada para cada tarea'],
           modules: [
             {
               id: 's1', title: 'Asistentes personalizados',
@@ -63,7 +64,16 @@
               id: 's3', title: 'Herramientas de Google',
               videos: [
                 { id: 'F3W5Twru-OQ', title: 'Google AI Studio: los modelos de Google en un solo entorno' },
-                { id: 'UGXuPonOrTQ', title: 'Gemini Notebook: novedades y funciones' }
+                { id: 'UGXuPonOrTQ', title: 'Gemini Notebook: novedades y funciones' },
+                { id: 'Am_6FBB6UzE', title: 'Google Maps con Gemini: siete nuevas capacidades', added: NEW }
+              ]
+            },
+            {
+              id: 's4', title: 'Claude y ChatGPT',
+              videos: [
+                { id: 'z3ZKiSmf0ys', title: 'Claude Opus 5.6: ocho creaciones con una sola instrucción', added: NEW },
+                { id: 'CN9Oarng7yk', title: 'Claude Duet: qué es y cómo usarlo', added: NEW },
+                { id: 'mehTz7ztyI8', title: 'ChatGPT Plus: siete funciones que conviene activar', added: NEW }
               ]
             }
           ]
@@ -121,6 +131,13 @@
               videos: [
                 { id: 'aIWWm1rwXd4', title: 'Cómo hacer que las Tareas de Gemini trabajen mientras duermes (antes Spark)', note: SPARK_NOTE }
               ]
+            },
+            {
+              id: 'p4', title: 'Nuevos agentes de Gemini',
+              videos: [
+                { id: '1J65_HYF9kQ', title: 'El nuevo agente de Google Gemini: funciones y llegada a España', added: NEW },
+                { id: 'nD5qvKbLjBI', title: 'Qué son los minis de Google Gemini', added: NEW }
+              ]
             }
           ]
         }
@@ -140,6 +157,15 @@
               videos: [
                 { id: 'qM7QGMTSTCw', title: 'Crea imágenes con Nano Banana' },
                 { id: 'zIsRjcE0mrA', title: 'Nano Banana: modelos y técnicas avanzadas' }
+              ]
+            },
+            {
+              id: 'i5', title: 'Nano Banana 3',
+              videos: [
+                { id: 'whTlK6fX8SI', title: 'Nano Banana 3: guía de uso', added: NEW },
+                { id: '2rACee4piuE', title: 'Nano Banana 3: cinco nuevas capacidades', added: NEW },
+                { id: 'cleZ3KQMIsE', title: 'Nano Banana 3 gratis en Google Flow', added: NEW },
+                { id: '85LKErC_DtQ', title: 'Nano Banana 3 frente a ChatGPT: doce pruebas', added: NEW }
               ]
             },
             {
@@ -178,9 +204,11 @@
               ]
             },
             {
-              id: 'v2', title: 'Selección del modelo de vídeo',
+              id: 'v2', title: 'Modelos de vídeo: comparativa y novedades',
               videos: [
-                { id: '5eKLC5kDNxk', title: 'Comparativa: Gemini Omni, Veo 3.1, Kling 4.0 y Seedance 2.5' }
+                { id: '5eKLC5kDNxk', title: 'Comparativa: Gemini Omni, Veo 3.1, Kling 4.0 y Seedance 2.5' },
+                { id: 'H9o05qSNGLk', title: 'Seedance 2.6: cinco nuevas capacidades', added: NEW },
+                { id: 'B0URhA3-a5o', title: 'Kling 4.5: siete nuevas capacidades', added: NEW }
               ]
             },
             {
@@ -207,7 +235,8 @@
             {
               id: 'fo1', title: 'Contenido viral',
               videos: [
-                { id: 'xmFHTB8CHYI', title: 'Cómo crear vídeos virales de frutas con IA paso a paso' }
+                { id: 'xmFHTB8CHYI', title: 'Cómo crear vídeos virales de frutas con IA paso a paso' },
+                { id: 'qGtj-JQOOVI', title: 'Muse Video 2: ocho efectos virales', added: NEW }
               ]
             },
             {
@@ -310,6 +339,12 @@
               id: 'n3', title: 'Nuevas líneas de negocio',
               videos: [
                 { id: '6loMcPsLLWs', title: 'Cuarenta ideas de negocio con Higgsfield' }
+              ]
+            },
+            {
+              id: 'n4', title: 'Una empresa con agentes de IA',
+              videos: [
+                { id: 'sHkErgDuC7U', title: 'Así funciona una empresa con 53 empleados de IA', added: NEW }
               ]
             }
           ]
@@ -428,6 +463,12 @@
               videos: [
                 { id: 'sc5WCMAEVC8', title: 'Sesión 9 · Publica tu web en internet' },
                 { id: 'qEJ1Z-mY3Qc', title: 'Sesión 10 · Organiza tu ordenador con Antigravity' }
+              ]
+            },
+            {
+              id: 'a6', title: 'Equipos de agentes',
+              videos: [
+                { id: 'g8KkjkvVHsI', title: 'Crea tu equipo de agentes de IA con Antigravity', added: NEW }
               ]
             }
           ]

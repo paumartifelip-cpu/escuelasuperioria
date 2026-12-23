@@ -21,7 +21,7 @@
       m.videos.forEach(function (v) {
         n += 1;
         var item = {
-          id: v.id, title: v.title, note: v.note, n: n,
+          id: v.id, title: v.title, note: v.note, added: v.added, n: n,
           moduleId: m.id, moduleN: m.n, moduleTitle: m.title,
           courseId: c.id, courseTitle: c.title
         };
@@ -30,6 +30,16 @@
       });
     });
   });
+  /* «Nuevo»: lecciones añadidas en los últimos 30 días (campo added en data.js). */
+  var NEW_DAYS = 30;
+  function isNew(v) {
+    if (!v.added) return false;
+    var t = Date.parse(v.added + 'T00:00:00');
+    return !isNaN(t) && Date.now() - t < NEW_DAYS * 864e5;
+  }
+  function newBadge() { return el('span', { class: 'badge-new', text: 'Nuevo' }); }
+  function newCount(list) { return list.filter(isNew).length; }
+
   var byId = {};
   videos.forEach(function (v) { byId[v.id] = v; });
 
@@ -172,7 +182,7 @@
         el('span', { class: 'step', 'aria-hidden': 'true', text: String(opts.stepLabel || v.n) }),
         opts.compact ? null : thumb(v.id, 'thumb-sm'),
         el('span', { class: 'lesson-text' }, [
-          el('span', { class: 'lesson-title', text: v.title }),
+          el('span', { class: 'lesson-title' }, [v.title, isNew(v) ? newBadge() : null]),
           opts.sub ? el('span', { class: 'lesson-sub', text: opts.sub }) : null
         ])
       ]),
@@ -191,7 +201,8 @@
       items.push(el('p', { class: 'side-title', text: 'Área ' + a.n + ' · ' + a.title }));
       a.courses.forEach(function (c) {
         var st = stats(c.videos);
-        items.push(navItem(c.code, c.title, '#/curso/' + c.id, activeCourse === c.id, c.level + ' · ' + st.done + '/' + st.total + ' lecciones'));
+        var nc = newCount(c.videos);
+        items.push(navItem(c.code, c.title, '#/curso/' + c.id, activeCourse === c.id, c.level + ' · ' + st.done + '/' + st.total + ' lecciones' + (nc ? ' · ' + plural(nc, 'nueva', 'nuevas') : '')));
       });
     });
     items.push(el('p', { class: 'side-title', text: 'Tu progreso' }));
@@ -249,6 +260,19 @@
       ]));
     }
 
+    var fresh = videos.filter(isNew);
+    if (fresh.length) {
+      blocks.push(el('section', { class: 'news' }, [
+        el('header', { class: 'news-head' }, [
+          el('h2', { class: 'news-title' }, ['Novedades ', newBadge()]),
+          el('p', { class: 'area-desc', text: plural(fresh.length, 'lección nueva', 'lecciones nuevas') + ' añadidas al programa.' })
+        ]),
+        el('ol', { class: 'lessons lessons-flat' }, fresh.map(function (v) {
+          return lessonRow(v, { sub: coursesById[v.courseId].code + ' · ' + v.courseTitle + ' · Módulo ' + v.moduleN, stepLabel: '•' });
+        }))
+      ]));
+    }
+
     AREAS.forEach(function (a) {
       blocks.push(el('section', { class: 'area' }, [
         el('header', { class: 'area-head' }, [
@@ -273,6 +297,7 @@
     return el('article', { class: 'course-card' }, [
       el('p', { class: 'course-code' }, [el('span', { text: c.code }), el('span', { class: 'level', text: c.level })]),
       el('h2', { class: 'course-title', text: c.title }),
+      newCount(c.videos) ? el('p', { class: 'course-new' }, [newBadge(), ' ' + plural(newCount(c.videos), 'lección nueva', 'lecciones nuevas')]) : null,
       el('p', { class: 'course-desc', text: c.desc }),
       el('p', { class: 'course-meta', text: plural(c.modules.length, 'módulo', 'módulos') + ' · ' + plural(c.videos.length, 'lección', 'lecciones') }),
       progressBlock(c.id),
@@ -374,7 +399,7 @@
     var main = el('section', { class: 'watch-main' }, [
       el('div', { class: 'player' }, [iframe]),
       el('p', { class: 'eyebrow', text: c.code + ' · ' + c.title + ' · Módulo ' + v.moduleN + ': ' + v.moduleTitle }),
-      el('h1', { class: 'watch-title', text: v.title }),
+      el('h1', { class: 'watch-title' }, [v.title, isNew(v) ? newBadge() : null]),
       v.note ? el('p', { class: 'watch-note', text: v.note }) : null,
       el('p', { class: 'lesson-sub', text: 'Lección ' + v.n + ' de ' + c.videos.length }),
       el('div', { class: 'watch-actions' }, [

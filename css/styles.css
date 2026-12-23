@@ -526,3 +526,16 @@ html[data-theme="light"] .intro-aside .brand-logo { filter: none; }
 .top-coupon label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
 .top-coupon-btn { height: 44px; padding: 0 18px; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 @media (max-width: 720px) { .top-coupon { padding: 14px 16px; } }
+
+/* ---------- Etiqueta «Nuevo» ---------- */
+.badge-new {
+  display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 7px; border-radius: 3px;
+  background: #d93025; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4;
+}
+.watch-title .badge-new { font-size: 12px; position: relative; top: -2px; }
+.course-new { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 600; color: #d93025; }
+.course-new .badge-new { margin-left: 0; }
+.news { max-width: 1100px; margin-top: 8px; padding: 18px 20px 8px; border: 1px solid var(--surface-3); border-left: 3px solid #d93025; border-radius: 4px; }
+.news-title { font-size: 18px; font-weight: 700; }
+.news-title .badge-new { margin-left: 4px; }
+.news .lessons { margin-top: 8px; }
